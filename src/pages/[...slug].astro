@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Giscus from '../components/Giscus.astro';
 import {
   formatLongDate,
   getPostExcerpt,
@@ -57,6 +58,8 @@ const description = getPostExcerpt(post).slice(0, 160) || post.data.title;
       <Content />
     </div>
   </article>
+
+  <Giscus />
 
   <script is:inline>
     (function () {

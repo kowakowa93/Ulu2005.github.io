@@ -49,6 +49,7 @@
           root.removeAttribute('data-theme');
         }
         localStorage.setItem('theme', next);
+        window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: next } }));
         timer = window.setTimeout(function () {
           root.classList.remove('theme-transition');
         }, 220);
