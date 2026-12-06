@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatLongDate,
+  getPostExcerpt,
+  getPostSlug,
+  getSortedPosts,
+  type BlogPost,
+} from '../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post) => ({
+    params: { slug: getPostSlug(post) },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const description = getPostExcerpt(post).slice(0, 160) || post.data.title;
+---
+
+<BaseLayout title={post.data.title} description={description}>
+  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+    <header class="post-header">
+      <h1 class="post-title" itemprop="name headline">{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()} itemprop="datePublished">
+          {formatLongDate(post.data.date)}
+        </time>
+        {post.data.author && (
+          <>
+            <span class="meta-sep">·</span>
+            <span itemprop="author">{post.data.author}</span>
+          </>
+        )}
+        {post.data.categories.length > 0 && (
+          <>
+            <span class="meta-sep">·</span>
+            <span>{post.data.categories.join(', ')}</span>
+          </>
+        )}
+        {post.data.tags.map((tag) => (
+          <span class="tag-pill">#{tag}</span>
+        ))}
+      </p>
+    </header>
+
+    <div class="post-content" itemprop="articleBody">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

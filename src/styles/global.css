@@ -1,0 +1,501 @@
+:root {
+  /* Solarized Accent Colors */
+  --sol-yellow: #b58900;
+  --sol-orange: #cb4b16;
+  --sol-red: #dc322f;
+  --sol-magenta: #d33682;
+  --sol-violet: #6c71c4;
+  --sol-blue: #268bd2;
+  --sol-cyan: #2aa198;
+  --sol-green: #859900;
+
+  /* Solarized Light Base Tones */
+  --sol-bg: #fdf6e3; /* base3 */
+  --sol-bg-hlt: #eee8d5; /* base2 */
+  --sol-sec: #93a1a1; /* base1 */
+  --sol-text: #657b83; /* base00 */
+  --sol-text-drk: #586e75; /* base01 */
+
+  /* Typography & Layout */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --content-width: 800px;
+  --spacing-unit: 30px;
+}
+
+html[data-theme="dark"] {
+  /* Solarized Dark Base Tones */
+  --sol-bg: #002b36; /* base03 */
+  --sol-bg-hlt: #073642; /* base02 */
+  --sol-sec: #586e75; /* base01 */
+  --sol-text: #839496; /* base0 */
+  --sol-text-drk: #93a1a1; /* base1 */
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+hr,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--sol-text);
+  background-color: var(--sol-bg);
+  -webkit-text-size-adjust: 100%;
+  font-kerning: normal;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+p,
+blockquote,
+pre,
+ul,
+ol,
+dl,
+figure {
+  margin-bottom: 1.25rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-radius: 4px;
+}
+
+figure > img {
+  display: block;
+}
+
+figcaption {
+  font-size: 14px;
+  color: var(--sol-sec);
+  margin-top: 0.4rem;
+}
+
+ul,
+ol {
+  margin-left: 1.75rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+li > ul,
+li > ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+/* Headings - Solarized Accent Hierarchy */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+h1:first-child,
+h2:first-child,
+h3:first-child,
+h4:first-child {
+  margin-top: 0;
+}
+
+h1 { color: var(--sol-blue); }
+h2 { color: var(--sol-green); }
+h3 { color: var(--sol-yellow); }
+h4 { color: var(--sol-orange); }
+h5,
+h6 { color: var(--sol-violet); }
+
+/* Links */
+a {
+  color: var(--sol-blue);
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--sol-blue);
+}
+
+a:hover {
+  color: var(--sol-cyan);
+  text-decoration: underline;
+}
+
+/* Blockquotes */
+blockquote {
+  color: var(--sol-text-drk);
+  border-left: 4px solid var(--sol-violet);
+  padding: 0.25rem 0 0.25rem 1rem;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* Horizontal Rule */
+hr {
+  border: 0;
+  border-top: 2px solid var(--sol-bg-hlt);
+  margin: var(--spacing-unit) 0;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sol-bg-hlt);
+  text-align: left;
+}
+
+th {
+  background-color: var(--sol-bg-hlt);
+  color: var(--sol-text-drk);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Code Formatting & Shiki Dual Solarized Themes
+   ========================================================================== */
+pre,
+code {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Inline Code */
+:not(pre) > code {
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  background-color: var(--sol-bg-hlt);
+  color: var(--sol-magenta);
+  word-break: break-word;
+}
+
+/* Fenced Code Blocks (Shiki) */
+pre {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  tab-size: 4;
+  background-color: var(--sol-bg-hlt) !important;
+  border: 1px solid color-mix(in srgb, var(--sol-sec) 28%, transparent);
+}
+
+pre > code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Dual-theme Shiki token colors */
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .astro-code,
+html[data-theme="dark"] .astro-code span {
+  color: var(--shiki-dark);
+  background-color: transparent;
+}
+
+/* ==========================================================================
+   Layout Wrapper
+   ========================================================================== */
+.wrapper {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-unit);
+}
+
+@media screen and (max-width: 800px) {
+  .wrapper {
+    padding: 0 18px;
+  }
+}
+
+/* ==========================================================================
+   Site Header
+   ========================================================================== */
+.site-header {
+  border-top: 5px solid var(--sol-text-drk);
+  border-bottom: 1px solid var(--sol-bg-hlt);
+  min-height: 58px;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  gap: 1rem;
+}
+
+.site-title {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--sol-text-drk);
+}
+
+.site-title:visited {
+  color: var(--sol-text-drk);
+}
+
+.site-title:hover {
+  color: var(--sol-blue);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-nav .page-link {
+  color: var(--sol-text);
+  font-size: 15px;
+}
+
+.site-nav .page-link:hover {
+  color: var(--sol-cyan);
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--sol-sec) 35%, transparent);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 5px 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sol-text-drk);
+  line-height: 1;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--sol-yellow);
+  border-color: var(--sol-yellow);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ==========================================================================
+   Page Content & Home Feed
+   ========================================================================== */
+.page-content {
+  padding: var(--spacing-unit) 0 48px;
+  min-height: calc(100vh - 150px);
+}
+
+.post-wrapper {
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--sol-bg-hlt);
+}
+
+.post-wrapper:last-of-type {
+  border-bottom: none;
+}
+
+.entry-title {
+  font-size: 1.65rem;
+  margin-bottom: 0.3rem;
+}
+
+.entry-title a {
+  color: var(--sol-blue);
+}
+
+.entry-title a:hover {
+  color: var(--sol-cyan);
+}
+
+.post-meta {
+  font-size: 0.875rem;
+  color: var(--sol-green);
+  margin-bottom: 0.9rem;
+  font-family: var(--font-mono);
+}
+
+.post-meta .meta-sep {
+  color: var(--sol-sec);
+  margin: 0 0.35rem;
+}
+
+.post-meta .tag-pill {
+  color: var(--sol-cyan);
+  margin-left: 0.4rem;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sol-bg-hlt);
+  font-size: 0.95rem;
+}
+
+.pagination a {
+  color: var(--sol-green);
+  font-weight: 500;
+}
+
+.pagination a:hover {
+  color: var(--sol-cyan);
+}
+
+.pagination .page-indicator {
+  font-size: 0.85rem;
+  color: var(--sol-sec);
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Post Detail & Archive
+   ========================================================================== */
+.post-header {
+  margin-bottom: var(--spacing-unit);
+}
+
+.post-title {
+  font-size: 2.25rem;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  color: var(--sol-blue);
+  margin-bottom: 0.5rem;
+}
+
+@media screen and (max-width: 600px) {
+  .post-title {
+    font-size: 1.75rem;
+  }
+}
+
+.post-content h2 {
+  font-size: 1.6rem;
+}
+
+.post-content h3 {
+  font-size: 1.3rem;
+}
+
+.post-content h4 {
+  font-size: 1.1rem;
+}
+
+.archive-year {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+  color: var(--sol-green);
+}
+
+.archive-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.archive-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.archive-date {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--sol-sec);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Site Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--sol-bg-hlt);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--sol-sec);
+}

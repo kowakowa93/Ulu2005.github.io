@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatIsoDate, getPostUrl, getSortedPosts, type BlogPost } from '../utils/posts';
+
+const posts = await getSortedPosts();
+const postsByYear = new Map<number, BlogPost[]>();
+
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const group = postsByYear.get(year) ?? [];
+  group.push(post);
+  postsByYear.set(year, group);
+}
+
+const years = Array.from(postsByYear.keys()).sort((a, b) => b - a);
+---
+
+<BaseLayout title="Archive" description="All posts on Ke Blog.">
+  <article class="post">
+    <header class="post-header">
+      <h1 class="post-title">Archive</h1>
+    </header>
+    <div class="post-content">
+      {years.map((year) => (
+        <section>
+          <h2 class="archive-year" id={`${year}-ref`}>{year}</h2>
+          <ul class="archive-list">
+            {(postsByYear.get(year) ?? []).map((post) => (
+              <li>
+                <span class="archive-date">{formatIsoDate(post.data.date)}</span>
+                <a href={getPostUrl(post)}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </article>
+</BaseLayout>

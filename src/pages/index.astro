@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getSortedPosts } from '../utils/posts';
+
+const PAGE_SIZE = 5;
+const allPosts = await getSortedPosts();
+const totalPages = Math.ceil(allPosts.length / PAGE_SIZE);
+const pagePosts = allPosts.slice(0, PAGE_SIZE);
+---
+
+<BaseLayout title="Ke Blog" description="A blog for KE.">
+  <PostList posts={pagePosts} currentPage={1} totalPages={totalPages} />
+</BaseLayout>

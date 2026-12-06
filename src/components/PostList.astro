@@ -1,0 +1,50 @@
+---
+import { formatIsoDate, getPostExcerpt, getPostUrl, type BlogPost } from '../utils/posts';
+
+interface Props {
+  posts: BlogPost[];
+  currentPage: number;
+  totalPages: number;
+}
+
+const { posts, currentPage, totalPages } = Astro.props;
+const prevUrl = currentPage > 1 ? (currentPage === 2 ? '/' : `/page/${currentPage - 1}/`) : null;
+const nextUrl = currentPage < totalPages ? `/page/${currentPage + 1}/` : null;
+---
+
+<div class="home">
+  {posts.map((post) => {
+    const url = getPostUrl(post);
+    const excerpt = getPostExcerpt(post);
+    return (
+      <article class="post-wrapper">
+        <h2 class="entry-title">
+          <a href={url}>{post.data.title}</a>
+        </h2>
+        <p class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatIsoDate(post.data.date)}</time>
+          {post.data.categories.length > 0 && (
+            <>
+              <span class="meta-sep">·</span>
+              <span>{post.data.categories.join(', ')}</span>
+            </>
+          )}
+        </p>
+        <div class="entry">
+          <p>{excerpt}</p>
+          <a href={url} class="read-more">Read full article &rarr;</a>
+        </div>
+      </article>
+    );
+  })}
+
+  <nav class="pagination" aria-label="Pagination">
+    <div>
+      {prevUrl && <a href={prevUrl}>&larr; Newer</a>}
+    </div>
+    <span class="page-indicator">Page {currentPage} / {totalPages}</span>
+    <div>
+      {nextUrl && <a href={nextUrl}>Older &rarr;</a>}
+    </div>
+  </nav>
+</div>
