@@ -3,13 +3,5 @@ dist/
 .astro/
 node_modules/
 
-# Legacy Jekyll (temporary during migration)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
-
 # macOS
 .DS_Store
