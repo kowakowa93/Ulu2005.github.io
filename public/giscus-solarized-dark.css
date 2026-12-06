@@ -1,0 +1,78 @@
+/*! Solarized Dark theme for Giscus (www.keblog.me) */
+main {
+  --color-prettylights-syntax-comment: #586e75;
+  --color-prettylights-syntax-constant: #2aa198;
+  --color-prettylights-syntax-entity: #268bd2;
+  --color-prettylights-syntax-storage-modifier-import: #839496;
+  --color-prettylights-syntax-entity-tag: #859900;
+  --color-prettylights-syntax-keyword: #859900;
+  --color-prettylights-syntax-string: #2aa198;
+  --color-prettylights-syntax-variable: #cb4b16;
+  --color-prettylights-syntax-invalid-illegal-text: #002b36;
+  --color-prettylights-syntax-invalid-illegal-bg: #dc322f;
+
+  --color-btn-text: #93a1a1;
+  --color-btn-bg: #073642;
+  --color-btn-border: rgba(88, 110, 117, 0.45);
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #0c4452;
+  --color-btn-hover-border: #586e75;
+  --color-btn-active-bg: #0e4e5e;
+  --color-btn-active-border: #657b83;
+  --color-btn-selected-bg: #0c4452;
+
+  --color-btn-primary-text: #fdf6e3;
+  --color-btn-primary-bg: #859900;
+  --color-btn-primary-border: rgba(147, 161, 161, 0.15);
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #95ab00;
+  --color-btn-primary-hover-border: rgba(147, 161, 161, 0.25);
+  --color-btn-primary-selected-bg: #748700;
+  --color-btn-primary-disabled-text: rgba(253, 246, 227, 0.5);
+  --color-btn-primary-disabled-bg: rgba(133, 153, 0, 0.4);
+  --color-btn-primary-disabled-border: transparent;
+
+  --color-action-list-item-default-hover-bg: rgba(88, 110, 117, 0.25);
+  --color-segmented-control-bg: #073642;
+  --color-segmented-control-button-bg: #002b36;
+  --color-segmented-control-button-selected-border: #586e75;
+
+  --color-fg-default: #839496;
+  --color-fg-muted: #657b83;
+  --color-fg-subtle: #586e75;
+
+  --color-canvas-default: #002b36;
+  --color-canvas-overlay: #073642;
+  --color-canvas-inset: #073642;
+  --color-canvas-subtle: #073642;
+
+  --color-border-default: rgba(88, 110, 117, 0.4);
+  --color-border-muted: rgba(88, 110, 117, 0.25);
+  --color-neutral-muted: rgba(88, 110, 117, 0.3);
+
+  --color-accent-fg: #268bd2;
+  --color-accent-emphasis: #268bd2;
+  --color-accent-muted: rgba(38, 139, 210, 0.45);
+  --color-accent-subtle: rgba(38, 139, 210, 0.15);
+
+  --color-success-fg: #859900;
+  --color-attention-fg: #b58900;
+  --color-attention-muted: rgba(181, 137, 0, 0.4);
+  --color-attention-subtle: rgba(181, 137, 0, 0.15);
+  --color-danger-fg: #dc322f;
+  --color-danger-muted: rgba(220, 50, 47, 0.4);
+  --color-danger-subtle: rgba(220, 50, 47, 0.15);
+
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-7: #073642;
+  --color-scale-blue-8: rgba(38, 139, 210, 0.2);
+
+  --color-social-reaction-bg-hover: #0c4452;
+  --color-social-reaction-bg-reacted-hover: rgba(38, 139, 210, 0.25);
+}
+
+main .gsc-loading-image {
+  background-image: none;
+}

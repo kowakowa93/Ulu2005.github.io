@@ -18,9 +18,10 @@ const CATEGORY_ID = 'DIC_kwDOA2nHwc4DMx1f';
     if (!container) return;
 
     function getGiscusTheme() {
+      var origin = 'https://www.keblog.me';
       return document.documentElement.getAttribute('data-theme') === 'dark'
-        ? 'transparent_dark'
-        : 'noborder_light';
+        ? origin + '/giscus-solarized-dark.css'
+        : origin + '/giscus-solarized-light.css';
     }
 
     var script = document.createElement('script');
