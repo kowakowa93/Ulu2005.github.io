@@ -25,6 +25,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -43,6 +44,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         }
       })();
     </script>
+    <style is:inline>
+      html {
+        background-color: #fdf6e3;
+        color: #657b83;
+        color-scheme: light;
+      }
+      html[data-theme="dark"] {
+        background-color: #002b36;
+        color: #839496;
+        color-scheme: dark;
+      }
+    </style>
   </head>
   <body>
     <Header />
