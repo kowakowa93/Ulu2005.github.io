@@ -36,15 +36,22 @@
     (function () {
       var toggle = document.getElementById('theme-toggle');
       if (!toggle) return;
+      var timer;
       toggle.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme');
+        var root = document.documentElement;
+        root.classList.add('theme-transition');
+        window.clearTimeout(timer);
+        var current = root.getAttribute('data-theme');
         var next = current === 'dark' ? 'light' : 'dark';
         if (next === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-theme', 'dark');
         } else {
-          document.documentElement.removeAttribute('data-theme');
+          root.removeAttribute('data-theme');
         }
         localStorage.setItem('theme', next);
+        timer = window.setTimeout(function () {
+          root.classList.remove('theme-transition');
+        }, 220);
       });
     })();
   </script>

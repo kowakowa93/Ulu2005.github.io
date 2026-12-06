@@ -27,6 +27,7 @@ const description = getPostExcerpt(post).slice(0, 160) || post.data.title;
 ---
 
 <BaseLayout title={post.data.title} description={description}>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
     <header class="post-header">
       <h1 class="post-title" itemprop="name headline">{post.data.title}</h1>
@@ -56,4 +57,57 @@ const description = getPostExcerpt(post).slice(0, 160) || post.data.title;
       <Content />
     </div>
   </article>
+
+  <script is:inline>
+    (function () {
+      // Fallback for browsers without CSS scroll-driven animations
+      if (!window.CSS || !CSS.supports('animation-timeline: scroll()')) {
+        var bar = document.getElementById('reading-progress');
+        if (bar) {
+          var updateBar = function () {
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - doc.clientHeight;
+            var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            bar.style.transform = 'scaleX(' + ratio + ')';
+          };
+          window.addEventListener('scroll', updateBar, { passive: true });
+          window.addEventListener('resize', updateBar, { passive: true });
+          updateBar();
+        }
+      }
+
+      // Attach Copy buttons to fenced code blocks
+      var blocks = document.querySelectorAll('.post-content pre');
+      blocks.forEach(function (pre) {
+        if (!pre.parentNode || pre.parentElement.classList.contains('code-block-wrapper')) return;
+        var wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-code-btn';
+        btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy code snippet');
+        wrapper.appendChild(btn);
+
+        var resetTimer;
+        btn.addEventListener('click', function () {
+          var code = pre.querySelector('code');
+          var text = code ? code.innerText : pre.innerText;
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copied';
+            btn.classList.add('copied');
+            window.clearTimeout(resetTimer);
+            resetTimer = window.setTimeout(function () {
+              btn.textContent = 'Copy';
+              btn.classList.remove('copied');
+            }, 1500);
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
